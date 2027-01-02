@@ -1,6 +1,10 @@
 use once_cell::sync::Lazy;
 use regex::Regex;
 
+#[expect(
+    clippy::expect_used,
+    reason = "constant pattern, compiled by the patterns_compile test"
+)]
 static ALL_WS_RE: Lazy<Regex> =
     Lazy::new(|| Regex::new(r"\s+").expect("the pattern is a valid constant regex"));
 
@@ -25,6 +29,11 @@ pub fn keep_edge_spaces(raw: &str, inner: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn patterns_compile() {
+        Lazy::force(&ALL_WS_RE);
+    }
 
     #[test]
     fn test_collapse_whitespace() {

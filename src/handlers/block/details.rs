@@ -37,13 +37,13 @@ impl TagHandler for DetailsHandler {
 
         let mut result = String::from("\n\n");
         if !summary.is_empty() {
-            writeln!(result, "> **{}**\n>", summary).expect("writing to a String cannot fail");
+            let _ = writeln!(result, "> **{}**\n>", summary);
         }
         for line in content.lines() {
             if line.is_empty() {
                 result.push_str(">\n");
             } else {
-                writeln!(result, "> {}", line).expect("writing to a String cannot fail");
+                let _ = writeln!(result, "> {}", line);
             }
         }
         result.push('\n');

@@ -111,8 +111,10 @@ impl<'a> RenderPass<'a> {
                     }
                 }
                 Node::Element(_) => {
-                    let part =
-                        self.element(ElementRef::wrap(child).expect("an element node wraps"));
+                    let Some(element) = ElementRef::wrap(child) else {
+                        continue;
+                    };
+                    let part = self.element(element);
                     if after_control || control {
                         separate(&mut rendered, &part);
                     }

@@ -6,9 +6,17 @@ use rustc_hash::FxHashMap;
 
 use crate::options::{ConversionOptions, LinkStyle};
 
+#[expect(
+    clippy::expect_used,
+    reason = "constant pattern, compiled by the patterns_compile test"
+)]
 static BLANK_LINE_RUN_RE: Lazy<Regex> =
     Lazy::new(|| Regex::new(r"\n{3,}").expect("the pattern is a valid constant regex"));
 
+#[expect(
+    clippy::expect_used,
+    reason = "constant pattern, compiled by the patterns_compile test"
+)]
 static INLINE_LINK_RE: Lazy<Regex> = Lazy::new(|| {
     Regex::new(r#"(^|[^!])\[([^\]]+)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)"#)
         .expect("the pattern is a valid constant regex")
@@ -82,10 +90,11 @@ fn inline_links_to_references(markdown: &str) -> String {
 
     for (num, url, title) in references {
         match title {
-            Some(t) => writeln!(output, "[{}]: {} \"{}\"", num, url, t)
-                .expect("writing to a String cannot fail"),
+            Some(t) => {
+                let _ = writeln!(output, "[{}]: {} \"{}\"", num, url, t);
+            }
             None => {
-                writeln!(output, "[{}]: {}", num, url).expect("writing to a String cannot fail")
+                let _ = writeln!(output, "[{}]: {}", num, url);
             }
         }
     }
@@ -240,6 +249,12 @@ fn trim_line_ends(text: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn patterns_compile() {
+        Lazy::force(&BLANK_LINE_RUN_RE);
+        Lazy::force(&INLINE_LINK_RE);
+    }
 
     #[test]
     fn test_escape_newlines_in_link_text() {
