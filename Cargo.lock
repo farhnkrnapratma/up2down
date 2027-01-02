@@ -746,7 +746,7 @@ checksum = "ca718471876992059f251e33aafc334346ada08042b7661dd1fe313a9bced557"
 
 [[package]]
 name = "up2down"
-version = "0.1.0-alpha.20270104.1"
+version = "0.1.0-alpha.20270102.1"
 dependencies = [
  "ego-tree",
  "napi",
