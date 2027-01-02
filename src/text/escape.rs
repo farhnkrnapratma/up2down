@@ -2,7 +2,8 @@ use crate::kernel::escape as kernel;
 
 /// The kernels only insert or replace ASCII bytes, so their output is valid UTF-8 again.
 fn utf8(bytes: Vec<u8>) -> String {
-    String::from_utf8(bytes).expect("the escape kernels keep UTF-8 valid")
+    String::from_utf8(bytes)
+        .unwrap_or_else(|error| String::from_utf8_lossy(error.as_bytes()).into_owned())
 }
 
 pub fn escape_link_title(text: &str) -> String {
@@ -121,6 +122,11 @@ pub fn escape_html_attribute(text: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn utf8_replaces_invalid_bytes() {
+        assert_eq!(utf8(vec![b'a', 0xff]), "a\u{fffd}");
+    }
 
     #[test]
     fn test_escape_link_title() {

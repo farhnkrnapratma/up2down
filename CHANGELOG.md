@@ -4,6 +4,10 @@ All notable changes are listed here, newest first. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+### Fixed
+
+- Conversion no longer panics outside tests. An element node that cannot be wrapped is skipped, escaped text that is not valid UTF-8 is replaced instead of aborting, and `convert` returns an empty string instead of panicking if the default options were ever rejected.
+
 ## [0.1.0-alpha.20270102.1] - 2027-01-02
 
 The first release of up2down: an HTML to GitHub Flavored Markdown converter that keeps the text an LLM needs and drops the rest.

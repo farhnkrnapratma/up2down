@@ -110,15 +110,16 @@ impl<'a> RenderPass<'a> {
                         push_inline(&mut rendered, &escaped);
                     }
                 }
-                Node::Element(_) => {
-                    let part =
-                        self.element(ElementRef::wrap(child).expect("an element node wraps"));
+                _ => {
+                    let Some(element) = ElementRef::wrap(child) else {
+                        continue;
+                    };
+                    let part = self.element(element);
                     if after_control || control {
                         separate(&mut rendered, &part);
                     }
                     push_inline(&mut rendered, &part);
                 }
-                _ => continue,
             }
             after_control = control;
         }

@@ -1,4 +1,5 @@
-use scraper::ElementRef;
+use once_cell::sync::Lazy;
+use scraper::{ElementRef, Selector};
 
 use crate::handlers::{RenderContext, TagHandler};
 
@@ -61,13 +62,15 @@ impl TagHandler for ListItemHandler {
     }
 }
 
+#[expect(
+    clippy::expect_used,
+    reason = "constant selector, compiled by the patterns_compile test"
+)]
+static INPUT_SEL: Lazy<Selector> = Lazy::new(|| {
+    Selector::parse("input[type='checkbox']").expect("the selector is a valid constant")
+});
+
 fn detect_task_checkbox(li: &ElementRef) -> Option<bool> {
-    use once_cell::sync::Lazy;
-    use scraper::Selector;
-
-    static INPUT_SEL: Lazy<Selector> =
-        Lazy::new(|| Selector::parse("input[type='checkbox']").unwrap());
-
     li.select(&INPUT_SEL)
         .next()
         .map(|input| input.value().attr("checked").is_some())
@@ -96,6 +99,11 @@ mod tests {
     use super::*;
     use crate::handlers::testing::with_annotated_element;
     use crate::options::ConversionOptions;
+
+    #[test]
+    fn patterns_compile() {
+        Lazy::force(&INPUT_SEL);
+    }
     use crate::pipeline::Annotations;
     use scraper::Html;
 
