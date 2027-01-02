@@ -110,7 +110,7 @@ impl<'a> RenderPass<'a> {
                         push_inline(&mut rendered, &escaped);
                     }
                 }
-                Node::Element(_) => {
+                _ => {
                     let Some(element) = ElementRef::wrap(child) else {
                         continue;
                     };
@@ -120,7 +120,6 @@ impl<'a> RenderPass<'a> {
                     }
                     push_inline(&mut rendered, &part);
                 }
-                _ => continue,
             }
             after_control = control;
         }

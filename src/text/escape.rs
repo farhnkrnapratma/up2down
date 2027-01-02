@@ -124,6 +124,11 @@ mod tests {
     use super::*;
 
     #[test]
+    fn utf8_replaces_invalid_bytes() {
+        assert_eq!(utf8(vec![b'a', 0xff]), "a\u{fffd}");
+    }
+
+    #[test]
     fn test_escape_link_title() {
         assert_eq!(escape_link_title(r#"Hello "World""#), r#"Hello \"World\""#);
         assert_eq!(escape_link_title(r"path\to\file"), r"path\\to\\file");
