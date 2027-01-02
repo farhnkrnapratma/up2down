@@ -40,7 +40,7 @@ The `<nav>` is dropped without being asked, `.ad` is dropped by the selector, an
 ## Quick start
 
 ```sh
-npm install @up2down/up2down@0.1.0-alpha.20270102.1
+npm install @up2down/up2down@0.1.0-alpha.20270102.2
 node -e 'const { convert } = require("@up2down/up2down"); console.log(convert("<h1>Hello</h1>"))'
 ```
 
@@ -50,7 +50,7 @@ Output:
 # Hello
 ```
 
-For Rust, run `cargo add up2down@0.1.0-alpha.20270102.1`. [Installation](docs/01-getting-started/01-installation.md) covers Bun, browsers and supported platforms.
+For Rust, run `cargo add up2down@0.1.0-alpha.20270102.2`. [Installation](docs/01-getting-started/01-installation.md) covers Bun, browsers and supported platforms.
 
 ## Features
 

@@ -65,7 +65,7 @@ impl TagHandler for FigureHandler {
 
         let mut result = format!("\n\n{}", image_md.trim());
         if !caption.is_empty() {
-            write!(result, "\n*{}*", caption).unwrap();
+            let _ = write!(result, "\n*{}*", caption);
         }
         result.push_str("\n\n");
         result

@@ -12,8 +12,7 @@ pub use options::{ConversionOptions, HeadingStyle, LinkStyle};
 use pipeline::Converter;
 
 pub fn convert(html: &str) -> String {
-    convert_with_options(html, &ConversionOptions::default())
-        .expect("default conversion options are valid")
+    convert_with_options(html, &ConversionOptions::default()).unwrap_or_default()
 }
 
 pub fn convert_with_options(html: &str, options: &ConversionOptions) -> Result<String, String> {
@@ -30,6 +29,11 @@ mod tests {
         let html = "<h1>Hello World</h1>";
         let markdown = convert(html);
         assert!(markdown.contains("# Hello World"));
+    }
+
+    #[test]
+    fn default_options_are_valid() {
+        assert!(convert_with_options("<p>x</p>", &ConversionOptions::default()).is_ok());
     }
 
     #[test]

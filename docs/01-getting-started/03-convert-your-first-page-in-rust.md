@@ -11,7 +11,7 @@ In this tutorial you create a Rust program that converts HTML to Markdown, first
 ```sh
 cargo new up2down-demo
 cd up2down-demo
-cargo add up2down@0.1.0-alpha.20270102.1
+cargo add up2down@0.1.0-alpha.20270102.2
 ```
 
 ## 2. Write the program

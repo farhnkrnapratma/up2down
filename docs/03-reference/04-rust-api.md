@@ -4,7 +4,7 @@ The public items of the `up2down` crate. The full rustdoc is on [docs.rs/up2down
 
 ## Prerequisites
 
-- Rust 1.85 or newer, and the crate added with `cargo add up2down@0.1.0-alpha.20270102.1` ([Installation](../01-getting-started/01-installation.md#rust)).
+- Rust 1.85 or newer, and the crate added with `cargo add up2down@0.1.0-alpha.20270102.2` ([Installation](../01-getting-started/01-installation.md#rust)).
 
 ## Functions
 
