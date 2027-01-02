@@ -1,10 +1,10 @@
 # Limitations
 
-Known gaps in up2down 0.1.0-alpha.20270102.1: constructs that convert differently from what you might expect, and content it does not convert at all.
+Known gaps in up2down 0.1.0-alpha.20270102.2: constructs that convert differently from what you might expect, and content it does not convert at all.
 
 ## Prerequisites
 
-- None to read this page. Each gap shows real output from up2down 0.1.0-alpha.20270102.1.
+- None to read this page. Each gap shows real output from up2down 0.1.0-alpha.20270102.2.
 
 ## Emphasis around a single asterisk
 

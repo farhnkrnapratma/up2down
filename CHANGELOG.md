@@ -2,11 +2,11 @@
 
 All notable changes are listed here, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html); a pre-release carries the day it was tagged (`X.Y.Z-alpha.YYYYMMDD.N`, `-beta.…`, `-rc.…`).
 
-## [Unreleased]
+## [0.1.0-alpha.20270102.2] - 2027-01-02
 
 ### Fixed
 
-- Conversion no longer panics outside tests. An element node that cannot be wrapped is skipped, escaped text that is not valid UTF-8 is replaced instead of aborting, and `convert` returns an empty string instead of panicking if the default options were ever rejected.
+- Library code no longer calls `unwrap` or `expect` outside tests, and Clippy now rejects them. An element node that cannot be wrapped is skipped, escaped text that is not valid UTF-8 is replaced instead of aborting, and `convert` returns an empty string instead of panicking if the default options were ever rejected.
 
 ## [0.1.0-alpha.20270102.1] - 2027-01-02
 
@@ -21,5 +21,6 @@ The first release of up2down: an HTML to GitHub Flavored Markdown converter that
 - The Rust crate `up2down`, with `convert` and `convert_with_options`.
 - Documentation: installation, first conversions in Node.js and Rust, guides for LLM input, selectors, browsers, Cloudflare Workers, WebAssembly in Node.js, the Rust crate and untrusted HTML, a reference for the JavaScript and Rust APIs, options, HTML elements, errors and limits, and explanations of how conversion and escaping work and their limitations.
 
-[Unreleased]: https://github.com/farhnkrnapratma/up2down/compare/v0.1.0-alpha.20270102.1...develop
+[Unreleased]: https://github.com/farhnkrnapratma/up2down/compare/v0.1.0-alpha.20270102.2...develop
+[0.1.0-alpha.20270102.2]: https://github.com/farhnkrnapratma/up2down/compare/v0.1.0-alpha.20270102.1...v0.1.0-alpha.20270102.2
 [0.1.0-alpha.20270102.1]: https://github.com/farhnkrnapratma/up2down/releases/tag/v0.1.0-alpha.20270102.1
