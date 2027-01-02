@@ -32,10 +32,33 @@ flowchart LR
 
 ## Install
 
+:::snippets key="pm"
+::tab label="bun"
 ```sh
-npm install @up2down/up2down   # or: bun add @up2down/up2down
-cargo add up2down                      # Rust
+bun add @up2down/up2down
 ```
+::
+::tab label="npm"
+```sh
+npm install @up2down/up2down
+```
+::
+::tab label="pnpm"
+```sh
+pnpm add @up2down/up2down
+```
+::
+::tab label="yarn"
+```sh
+yarn add @up2down/up2down
+```
+::
+::tab label="Cargo"
+```sh
+cargo add up2down
+```
+::
+:::
 
 ## Status
 
