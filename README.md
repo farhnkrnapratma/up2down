@@ -63,6 +63,8 @@ For Rust, run `cargo add up2down@0.1.0-alpha.20270102.2`. [Installation](docs/01
 
 ## Documentation
 
+The documentation and a browser playground are online at [up2down.fkp.my.id](https://up2down.fkp.my.id); the site's source is in [`website/`](website).
+
 [The documentation](docs/README.md) has a tutorial, task guides, a full reference and explanations:
 
 - [Getting started](docs/01-getting-started/01-installation.md): install and convert your first page, in JavaScript or Rust.
