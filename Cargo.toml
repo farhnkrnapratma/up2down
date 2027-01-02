@@ -67,6 +67,7 @@ harness = false
 
 [lints.clippy]
 format_push_string = "warn"
+unwrap_used = "deny"
 
 [profile.release]
 lto = "fat"

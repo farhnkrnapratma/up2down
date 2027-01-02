@@ -104,7 +104,8 @@ impl TagHandler for TableHandler {
             }
             for col_idx in row.len()..col_count {
                 let width = col_widths.get(col_idx).copied().unwrap_or(3);
-                write!(result, " {:width$} |", "", width = width).unwrap();
+                write!(result, " {:width$} |", "", width = width)
+                    .expect("writing to a String cannot fail");
             }
             result.push('\n');
 
@@ -135,7 +136,7 @@ impl TagHandler for TableHandler {
         }
 
         if let Some(cap) = caption {
-            write!(result, "\n*{}*", cap).unwrap();
+            write!(result, "\n*{}*", cap).expect("writing to a String cannot fail");
         }
 
         result.push('\n');

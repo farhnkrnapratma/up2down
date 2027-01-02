@@ -1,7 +1,8 @@
 use once_cell::sync::Lazy;
 use regex::Regex;
 
-static ALL_WS_RE: Lazy<Regex> = Lazy::new(|| Regex::new(r"\s+").unwrap());
+static ALL_WS_RE: Lazy<Regex> =
+    Lazy::new(|| Regex::new(r"\s+").expect("the pattern is a valid constant regex"));
 
 pub fn collapse_whitespace(text: &str) -> String {
     ALL_WS_RE.replace_all(text, " ").into_owned()

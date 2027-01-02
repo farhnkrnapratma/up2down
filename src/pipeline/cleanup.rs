@@ -6,10 +6,13 @@ use rustc_hash::FxHashMap;
 
 use crate::options::{ConversionOptions, LinkStyle};
 
-static BLANK_LINE_RUN_RE: Lazy<Regex> = Lazy::new(|| Regex::new(r"\n{3,}").unwrap());
+static BLANK_LINE_RUN_RE: Lazy<Regex> =
+    Lazy::new(|| Regex::new(r"\n{3,}").expect("the pattern is a valid constant regex"));
 
-static INLINE_LINK_RE: Lazy<Regex> =
-    Lazy::new(|| Regex::new(r#"(^|[^!])\[([^\]]+)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)"#).unwrap());
+static INLINE_LINK_RE: Lazy<Regex> = Lazy::new(|| {
+    Regex::new(r#"(^|[^!])\[([^\]]+)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)"#)
+        .expect("the pattern is a valid constant regex")
+});
 
 pub fn finalize_markdown(markdown: String, options: &ConversionOptions) -> String {
     let mut result = markdown;
@@ -79,8 +82,11 @@ fn inline_links_to_references(markdown: &str) -> String {
 
     for (num, url, title) in references {
         match title {
-            Some(t) => writeln!(output, "[{}]: {} \"{}\"", num, url, t).unwrap(),
-            None => writeln!(output, "[{}]: {}", num, url).unwrap(),
+            Some(t) => writeln!(output, "[{}]: {} \"{}\"", num, url, t)
+                .expect("writing to a String cannot fail"),
+            None => {
+                writeln!(output, "[{}]: {}", num, url).expect("writing to a String cannot fail")
+            }
         }
     }
 

@@ -65,8 +65,9 @@ fn detect_task_checkbox(li: &ElementRef) -> Option<bool> {
     use once_cell::sync::Lazy;
     use scraper::Selector;
 
-    static INPUT_SEL: Lazy<Selector> =
-        Lazy::new(|| Selector::parse("input[type='checkbox']").unwrap());
+    static INPUT_SEL: Lazy<Selector> = Lazy::new(|| {
+        Selector::parse("input[type='checkbox']").expect("the selector is a valid constant")
+    });
 
     li.select(&INPUT_SEL)
         .next()
