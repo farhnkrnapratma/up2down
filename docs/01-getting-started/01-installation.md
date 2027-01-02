@@ -12,10 +12,10 @@ up2down is an alpha, and its API may change from one release to the next. Pin th
 ## Node.js and Bun
 
 ```sh
-npm install @up2down/up2down@0.1.0-alpha.20270104.1
+npm install @up2down/up2down@0.1.0-alpha.20270102.1
 ```
 
-With Bun, use `bun add @up2down/up2down@0.1.0-alpha.20270104.1`. pnpm and Yarn work the same way.
+With Bun, use `bun add @up2down/up2down@0.1.0-alpha.20270102.1`. pnpm and Yarn work the same way.
 
 The package loads a prebuilt native addon for your platform, installed as an optional dependency. Nothing is compiled during the install.
 
@@ -56,10 +56,10 @@ Output:
 ## Rust
 
 ```sh
-cargo add up2down@0.1.0-alpha.20270104.1
+cargo add up2down@0.1.0-alpha.20270102.1
 ```
 
-This adds `up2down = "0.1.0-alpha.20270104.1"` to your `Cargo.toml`. The crate has no required features; its `napi` and `wasm` features only build the JavaScript bindings. [Convert your first page in Rust](03-convert-your-first-page-in-rust.md) shows a complete program.
+This adds `up2down = "0.1.0-alpha.20270102.1"` to your `Cargo.toml`. The crate has no required features; its `napi` and `wasm` features only build the JavaScript bindings. [Convert your first page in Rust](03-convert-your-first-page-in-rust.md) shows a complete program.
 
 ## Troubleshooting
 
