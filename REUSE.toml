@@ -17,3 +17,9 @@ path = "assets/logo/**"
 precedence = "override"
 SPDX-FileCopyrightText = ["Rust Foundation", "2026 Farhan Kurnia Pratama"]
 SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = ["website/static/favicon.svg", "website/static/logo/**"]
+precedence = "override"
+SPDX-FileCopyrightText = ["Rust Foundation", "2026 Farhan Kurnia Pratama"]
+SPDX-License-Identifier = "CC-BY-4.0"
