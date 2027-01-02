@@ -1,0 +1,12 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Farhan Kurnia Pratama
+ *
+ * SPDX-License-Identifier: MIT OR Apache-2.0
+ */
+
+@import '@docvelte/docvelte/ui/styles/global.css';
+@import '@docvelte/docvelte/dom/mdrs.css';
+@import '@docvelte/editor/editor.css';
+@source '../node_modules/@docvelte/docvelte/src/ui';
+@source '../node_modules/@docvelte/docvelte/src/dom';
+@source '../node_modules/@docvelte/editor/src';
