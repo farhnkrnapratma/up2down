@@ -1,0 +1,101 @@
+{
+  "name": "@up2down/up2down",
+  "version": "0.1.0-alpha.20270104.1",
+  "description": "Convert HTML to clean GitHub Flavored Markdown for LLMs. Native addon for Node.js and Bun and WebAssembly for browsers, written in Rust.",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "browser": "./browser.mjs",
+      "default": "./index.js"
+    },
+    "./lazy": {
+      "types": "./lazy.d.ts",
+      "default": "./lazy.mjs"
+    },
+    "./wasm": "./wasm/up2down_bg.wasm",
+    "./package.json": "./package.json"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/farhnkrnapratma/up2down"
+  },
+  "homepage": "https://github.com/farhnkrnapratma/up2down#readme",
+  "bugs": {
+    "url": "https://github.com/farhnkrnapratma/up2down/issues"
+  },
+  "license": "MIT OR Apache-2.0",
+  "keywords": [
+    "html",
+    "markdown",
+    "converter",
+    "html-to-markdown",
+    "gfm",
+    "napi-rs",
+    "rust"
+  ],
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "browser.mjs",
+    "lazy.mjs",
+    "lazy.d.ts",
+    "wasm/up2down.js",
+    "wasm/up2down.d.ts",
+    "wasm/up2down_bg.wasm",
+    "wasm/up2down_bg.wasm.d.ts",
+    "wasm/package.json",
+    "README.md",
+    "LICENSE-MIT",
+    "LICENSE-APACHE"
+  ],
+  "napi": {
+    "binaryName": "up2down",
+    "packageName": "@up2down/up2down",
+    "targets": [
+      "x86_64-unknown-linux-gnu",
+      "aarch64-unknown-linux-gnu",
+      "x86_64-apple-darwin",
+      "aarch64-apple-darwin",
+      "x86_64-pc-windows-msvc",
+      "aarch64-pc-windows-msvc"
+    ]
+  },
+  "engines": {
+    "node": ">= 14"
+  },
+  "scripts": {
+    "artifacts": "napi artifacts",
+    "build": "napi build --platform --release --features napi",
+    "build:debug": "napi build --platform --features napi",
+    "build:wasm": "node scripts/build-wasm.mjs",
+    "prepublishOnly": "napi pre-publish -t npm --no-gh-release",
+    "test": "ava",
+    "test:wasm": "node scripts/test-wasm.mjs",
+    "universal": "napi universalize",
+    "version": "napi version",
+    "prepare": "bash .githooks/install.sh"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@napi-rs/cli": "^3.12.0",
+    "ava": "8.6.0",
+    "fallow": "^3.59.1"
+  },
+  "ava": {
+    "files": [
+      "tests/**/*.test.js"
+    ],
+    "timeout": "3m"
+  },
+  "packageManager": "bun@1.4.5",
+  "publishConfig": {
+    "access": "public"
+  },
+  "overrides": {
+    "glob": "^14.0.2",
+    "minimatch": "^11.0.1"
+  }
+}

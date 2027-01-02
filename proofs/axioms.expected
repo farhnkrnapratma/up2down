@@ -1,0 +1,8 @@
+'up2down.proofs.read_encAux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'up2down.proofs.link_title_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'up2down.proofs.image_alt_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'up2down.proofs.html_attribute_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'up2down.proofs.link_destination_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'up2down.proofs.delimiter_len_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'up2down.proofs.inline_text_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'up2down.proofs.inline_text_safe' depends on axioms: [propext, Classical.choice, Quot.sound]

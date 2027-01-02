@@ -1,0 +1,36 @@
+[build]
+default = "bun run build"
+debug = "bun run build:debug"
+wasm = "bun run build:wasm"
+
+[check]
+default = "cargo fmt --check && cargo clippy --all-targets --all-features --locked -- -D warnings && cargo deny check"
+clippy = "cargo clippy --all-targets --all-features --locked -- -D warnings"
+deny = "cargo deny check"
+
+[fmt]
+default = "cargo fmt"
+check = "cargo fmt --check"
+
+[test]
+default = "cargo test --locked"
+node = "bun run test"
+wasm = "bun run test:wasm"
+coverage = "cargo llvm-cov --locked --summary-only"
+
+[proofs]
+default = "cd proofs && lake exe cache get && lake build && lake env lean Axioms.lean | diff - axioms.expected"
+extract = "bun scripts/extract-proofs.ts"
+
+[verify]
+default = ["check", "test"]
+
+[install]
+default = "bun install"
+
+[graph]
+default = "graphify update ."
+
+[release]
+default = "bun scripts/release-gate.ts"
+test = "bun test scripts/"
