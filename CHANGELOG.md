@@ -2,6 +2,8 @@
 
 All notable changes are listed here, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html); a pre-release carries the day it was tagged (`X.Y.Z-alpha.YYYYMMDD.N`, `-beta.…`, `-rc.…`).
 
+## [Unreleased]
+
 ## [0.1.0-alpha.20270102.2] - 2027-01-02
 
 ### Fixed
